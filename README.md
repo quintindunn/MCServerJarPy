@@ -2,6 +2,10 @@
 MCServerJarPy is a Python library for downloading [Minecraft](https://minecraft.net) server jars.
 Vanilla, and many modded jar are supported. For the full list see [Supported Servers](#Supported-servers)
 
+## Sources
+MCServerJarPy downloads server jars from a variety of sources.
+* Vanilla - [https://piston-meta.mojang.com](https://piston-meta.mojang.com). This is an official Mojang download.
+
 ## Supported Servers
 In the table below is every server type that MCServerJar does, or will support.
 Submit issues for servers you want supported!
