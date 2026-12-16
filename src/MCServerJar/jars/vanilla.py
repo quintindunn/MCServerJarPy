@@ -38,7 +38,9 @@ class VanillaDownloader(GenericDownloader):
         """
         url = VanillaDownloader.get_server_jar_url(client=client)
         if url is None:
-            raise DownloadDoesntExistError(f"No server jar found for {client.id}")
+            raise DownloadDoesntExistError(
+                f"No server jar found for {client.id}, this commonly happens on versions <= 1.2.4"
+            )
         request = requests.get(url=url, stream=True)
         request.raise_for_status()
 
