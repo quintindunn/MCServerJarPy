@@ -33,7 +33,7 @@ def version_manifest_entry_from_json(data: dict) -> VersionManifestEntry:
     return VersionManifestEntry(
         id=data["id"],
         type=data["type"],
-        client=data["url"],  # TODO: replace with actual client manifest.
+        client_url=data["url"],  # TODO: replace with actual client manifest.
         release_time=datetime.fromisoformat(data["releaseTime"]),
         sha1=data["sha1"],
         complianceLevel=data["complianceLevel"]

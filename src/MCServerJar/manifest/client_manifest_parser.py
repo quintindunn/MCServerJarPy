@@ -60,9 +60,18 @@ def java_version_from_json(data: dict) -> JavaVersion:
     """
     Parses the Java version from the client.json.
     :param data: The JSON data from client.json["javaVersion"]
-    :return: The populated JavaVersion object.
+    :return: The populated JavaVersion object if the version > 13w38c, otherwise a default JavaVersion object.
     """
 
+    if not data:
+        # Versions 13w38c and before do not have the javaVersion defined
+        return JavaVersion(
+            component="undefined",
+            major_version=8
+        )
+
+    if data["component"] not in JAVA_COMPONENTS:
+        print(data["component"])
     assert data["component"] in JAVA_COMPONENTS
     return JavaVersion(
         component=data["component"],
@@ -77,15 +86,16 @@ def client_manifest_from_json(data: dict) -> ClientManifest:
     :return: The populated Downloads object.
     """
 
+    print(data)
     return ClientManifest(
         assetIndex=asset_index_from_json(data["assetIndex"]),
         assets=data["assets"],
-        complianceLevel=data["complianceLevel"],
+        complianceLevel=data.get("complianceLevel", 0),
         downloads=downloads_from_json(data["downloads"]),
         id=data["id"],
-        javaVersion=java_version_from_json(data["javaVersion"]),
+        javaVersion=java_version_from_json(data.get("javaVersion", {})),
         mainClass=data["mainClass"],
-        minecraftArguments=data["minecraftArguments"],
+        minecraftArguments=data.get("minecraftArguments", None),
         minimumLauncherVersion=data["minimumLauncherVersion"],
         releaseTime=datetime.fromisoformat(data["releaseTime"]),
         time=datetime.fromisoformat(data["time"]),

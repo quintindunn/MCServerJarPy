@@ -21,7 +21,7 @@ class ClientManifest:
     id: str
     javaVersion: JavaVersion
     mainClass: str
-    minecraftArguments: str
+    minecraftArguments: str | None
     minimumLauncherVersion: int
     releaseTime: datetime
     time: datetime
