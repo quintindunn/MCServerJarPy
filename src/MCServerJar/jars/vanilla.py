@@ -99,7 +99,7 @@ class VanillaDownloader(GenericDownloader):
 
             if digest != source_obj.sha1:
                 raise HashMismatchError(
-                    f"Downloaded hash doesn't match expected! ({digest} != {source_obj.sha1}"
+                    f"Downloaded hash doesn't match expected! ({digest!r} != {source_obj.sha1!r})"
                 )
 
     @staticmethod
