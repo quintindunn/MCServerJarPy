@@ -43,10 +43,10 @@ class AssetIndex:
 @dataclasses.dataclass
 class Downloads:
     # NOTE: Not all versions support a client, server, and windows_server.
-    # Some only support the client, or just the server, etc.
+    # Some only support the client, or client and server, but not windows_server, etc.
     client: "Download | None"
-    server: "Download | None"
-    windows_server: "Download | None"
+    server: "Download | None"  # Exists in version > 1.2.4
+    windows_server: "Download | None"  # Exists in versions > 1.2.4 and ≤ 16w04a, except in 14w11b, 14w08a, and 13w16b.
 
 
 # For manifest["downloads"][k]
