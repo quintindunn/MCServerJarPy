@@ -4,11 +4,18 @@ Minecraft client manifest parser
 Author: Quintin Dunn
 Date: 12/16/2026
 """
+
 from datetime import datetime
 
 import requests
 
-from src.MCServerJar.manifest.client_manifest import ClientManifest, AssetIndex, Downloads, Download, JavaVersion
+from src.MCServerJar.manifest.client_manifest import (
+    ClientManifest,
+    AssetIndex,
+    Downloads,
+    Download,
+    JavaVersion,
+)
 from src.MCServerJar.manifest.common import JAVA_COMPONENTS
 
 
@@ -24,8 +31,9 @@ def asset_index_from_json(data: dict) -> AssetIndex:
         sha1=data["sha1"],
         size=data["size"],
         totalsize=data["totalSize"],
-        url=data["url"]
+        url=data["url"],
     )
+
 
 def download_from_json(data: dict) -> Download | None:
     """
@@ -37,11 +45,8 @@ def download_from_json(data: dict) -> Download | None:
     if not data:
         return None
 
-    return Download(
-        sha1=data["sha1"],
-        size=data["size"],
-        url=data["url"]
-    )
+    return Download(sha1=data["sha1"], size=data["size"], url=data["url"])
+
 
 def downloads_from_json(data: dict) -> Downloads:
     """
@@ -53,8 +58,9 @@ def downloads_from_json(data: dict) -> Downloads:
     return Downloads(
         client=download_from_json(data.get("client", {})),
         server=download_from_json(data.get("server", {})),
-        windows_server=download_from_json(data.get("windows_server", {}))
+        windows_server=download_from_json(data.get("windows_server", {})),
     )
+
 
 def java_version_from_json(data: dict) -> JavaVersion:
     """
@@ -65,18 +71,13 @@ def java_version_from_json(data: dict) -> JavaVersion:
 
     if not data:
         # Versions 13w38c and before do not have the javaVersion defined
-        return JavaVersion(
-            component="undefined",
-            major_version=8
-        )
+        return JavaVersion(component="undefined", major_version=8)
 
     if data["component"] not in JAVA_COMPONENTS:
         print(data["component"])
     assert data["component"] in JAVA_COMPONENTS
-    return JavaVersion(
-        component=data["component"],
-        major_version=data["majorVersion"]
-    )
+    return JavaVersion(component=data["component"], major_version=data["majorVersion"])
+
 
 def client_manifest_from_json(data: dict) -> ClientManifest:
     """
@@ -86,7 +87,6 @@ def client_manifest_from_json(data: dict) -> ClientManifest:
     :return: The populated Downloads object.
     """
 
-    print(data)
     return ClientManifest(
         assetIndex=asset_index_from_json(data["assetIndex"]),
         assets=data["assets"],
@@ -99,8 +99,9 @@ def client_manifest_from_json(data: dict) -> ClientManifest:
         minimumLauncherVersion=data["minimumLauncherVersion"],
         releaseTime=datetime.fromisoformat(data["releaseTime"]),
         time=datetime.fromisoformat(data["time"]),
-        type=data["type"]
+        type=data["type"],
     )
+
 
 def fetch_client_manifest(url: str) -> ClientManifest:
     """

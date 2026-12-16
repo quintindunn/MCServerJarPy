@@ -12,6 +12,7 @@ from .client_manifest_parser import fetch_client_manifest
 from .client_manifest import ClientManifest
 from .common import VersionType
 
+
 @dataclasses.dataclass
 class VersionManifestEntry:
     id: str
@@ -27,6 +28,7 @@ class VersionManifestEntry:
         :return: Populated ClientManifest object.
         """
         return fetch_client_manifest(self.client_url)
+
 
 @dataclasses.dataclass
 class VersionManifest:

@@ -12,6 +12,7 @@ from datetime import datetime
 
 from .common import VersionType, JavaComponent
 
+
 @dataclasses.dataclass
 class ClientManifest:
     assetIndex: "AssetIndex"
@@ -27,6 +28,7 @@ class ClientManifest:
     time: datetime
     type: VersionType
 
+
 # For manifest["assetIndex"]
 @dataclasses.dataclass
 class AssetIndex:
@@ -35,6 +37,7 @@ class AssetIndex:
     size: int
     totalsize: int
     url: str
+
 
 # For manifest["downloads"]
 @dataclasses.dataclass
@@ -45,12 +48,14 @@ class Downloads:
     server: "Download | None"
     windows_server: "Download | None"
 
+
 # For manifest["downloads"][k]
 @dataclasses.dataclass
 class Download:
     sha1: str
     size: int
     url: str
+
 
 # For manifest["javaVersion"]
 @dataclasses.dataclass
