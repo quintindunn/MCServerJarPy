@@ -1,4 +1,4 @@
-# MCSererJarPy
+# MCServerJarPy
 MCServerJarPy is a Python library for downloading [Minecraft](https://minecraft.net) server jars.
 Vanilla, and many modded jar are supported. For the full list see [Supported Servers](#Supported-servers)
 
