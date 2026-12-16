@@ -6,4 +6,4 @@ Author: Quintin Dunn
 Date: 12/16/2026
 """
 
-from MCServerJar.manifest import *
+from .manifest import *

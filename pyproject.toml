@@ -10,7 +10,7 @@ authors = [
 ]
 description = "MCServerJar is a tool for downloading Minecraft server jars for Vanilla, Spigot, Paper, Fabric, Forge, and NeoForge"
 readme = "README.md"
-requires-python = ">=3.14"
+requires-python = ">=3.10"
 dependencies = ["requests"]
 classifiers = [
     "Programming Language :: Python :: 3",
@@ -19,8 +19,11 @@ classifiers = [
     "Topic :: Games/Entertainment",
     "Topic :: Utilities",
 ]
-license = "MIT"
+license = "GPL-3.0-only"
 license-files = ["LICENSE"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/MCServerJar"]
 
 [project.urls]
 Homepage = "https://github.com/quintindunn/MCServerJarPy"

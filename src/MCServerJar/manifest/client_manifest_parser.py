@@ -9,14 +9,14 @@ from datetime import datetime
 
 import requests
 
-from src.MCServerJar.manifest.client_manifest import (
+from MCServerJar.manifest.client_manifest import (
     ClientManifest,
     AssetIndex,
     Downloads,
     Download,
     JavaVersion,
 )
-from src.MCServerJar.manifest.common import JAVA_COMPONENTS
+from MCServerJar.manifest.common import JAVA_COMPONENTS
 
 
 def asset_index_from_json(data: dict) -> AssetIndex:

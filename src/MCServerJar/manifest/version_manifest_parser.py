@@ -9,7 +9,7 @@ from datetime import datetime
 
 import requests
 
-from src.MCServerJar.manifest.version_manifest import (
+from MCServerJar.manifest.version_manifest import (
     VersionManifestEntry,
     VersionManifest,
 )
