@@ -33,7 +33,7 @@ jobs:
       - name: Test package installation
         run: |
           python -m pip install dist/*.whl
-          python -c "import McServerJar"
+          python -c "import MCServerJar"
 
       - name: Upload distribution artifacts
         uses: actions/upload-artifact@v4
