@@ -1,12 +1,28 @@
 [build-system]
-requires = ["setuptools>=61"]
-build-backend = "setuptools.build_meta"
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
 
 [project]
 name = "MCServerJar"
 version = "0.0.2"
+authors = [
+  { name="Quintin Dunn", email="dunnquintin07@gmail.com" },
+]
+description = "MCServerJar is a tool for downloading Minecraft server jars for Vanilla, Spigot, Paper, Fabric, Forge, and NeoForge"
+readme = "README.md"
 requires-python = ">=3.14"
 dependencies = ["requests"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Development Status :: 3 - Alpha",
+    "Topic :: Games/Entertainment",
+    "Topic :: Utilities",
+]
+license = "MIT"
+license-files = ["LICENSE"]
 
-[tool.setuptools.packages.find]
-where = ["src"]
+[project.urls]
+Homepage = "https://github.com/quintindunn/MCServerJarPy"
+Issues = "https://github.com/quintindunn/MCServerJarPy/issues"
+
