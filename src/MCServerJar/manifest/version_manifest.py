@@ -16,13 +16,13 @@ from .common import VersionType
 @dataclasses.dataclass
 class VersionManifestEntry:
     id: str
-    type: VersionType
+    type: "VersionType"
     client_url: str
-    release_time: datetime
+    release_time: "datetime"
     sha1: str
     complianceLevel: int
 
-    def get_client(self) -> ClientManifest:
+    def get_client(self) -> "ClientManifest":
         """
         Fetches the client manifest from Mojang's servers.
         :return: Populated ClientManifest object.
@@ -32,6 +32,6 @@ class VersionManifestEntry:
 
 @dataclasses.dataclass
 class VersionManifest:
-    latest_release: VersionManifestEntry
-    latest_snapshot: VersionManifestEntry
-    versions: dict[str, VersionManifestEntry]
+    latest_release: "VersionManifestEntry"
+    latest_snapshot: "VersionManifestEntry"
+    versions: dict[str, "VersionManifestEntry"]

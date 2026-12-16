@@ -17,7 +17,7 @@ from MCServerJar.manifest.version_manifest import (
 VERSION_MANIFEST_URL = "https://piston-meta.mojang.com/mc/game/version_manifest_v2.json"
 
 
-def version_manifest_entry_from_json(data: dict) -> VersionManifestEntry:
+def version_manifest_entry_from_json(data: dict) -> "VersionManifestEntry":
     """
     Builds a version manifest entry from JSON data from the version manifest.
     :param data: The data for the entry e.g.
@@ -44,7 +44,7 @@ def version_manifest_entry_from_json(data: dict) -> VersionManifestEntry:
     )
 
 
-def version_manifest_from_json(data: dict) -> VersionManifest:
+def version_manifest_from_json(data: dict) -> "VersionManifest":
     """
     Generates the version manifest from the JSON data from the version_manifest_v2 file from Mojang.
     :param data: The JSON data from the version manifest.
@@ -62,7 +62,7 @@ def version_manifest_from_json(data: dict) -> VersionManifest:
     )
 
 
-def fetch_version_manifest() -> VersionManifest:
+def fetch_version_manifest() -> "VersionManifest":
     """
     Requests and parses the version_manifest_v2 file from Mojang.
     :return: The parsed VersionManifest file.

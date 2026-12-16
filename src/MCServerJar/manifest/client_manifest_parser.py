@@ -19,7 +19,7 @@ from MCServerJar.manifest.client_manifest import (
 from MCServerJar.manifest.common import JAVA_COMPONENTS
 
 
-def asset_index_from_json(data: dict) -> AssetIndex:
+def asset_index_from_json(data: dict) -> "AssetIndex":
     """
     Parses the asset index from the client.json file.
     :param data: The JSON data from client.json["assetIndex"]
@@ -35,7 +35,7 @@ def asset_index_from_json(data: dict) -> AssetIndex:
     )
 
 
-def download_from_json(data: dict) -> Download | None:
+def download_from_json(data: dict) -> "Download | None":
     """
     Parses an individual download from JSON data from client.json["downloads"]["k"]
     :param data: The data from client.json["downloads"]["k"]
@@ -48,7 +48,7 @@ def download_from_json(data: dict) -> Download | None:
     return Download(sha1=data["sha1"], size=data["size"], url=data["url"])
 
 
-def downloads_from_json(data: dict) -> Downloads:
+def downloads_from_json(data: dict) -> "Downloads":
     """
     Parses the client.json["downloads"] section into a Downloads object.
     :param data: The JSON data from client.json["downloads"]
@@ -62,7 +62,7 @@ def downloads_from_json(data: dict) -> Downloads:
     )
 
 
-def java_version_from_json(data: dict) -> JavaVersion:
+def java_version_from_json(data: dict) -> "JavaVersion":
     """
     Parses the Java version from the client.json.
     :param data: The JSON data from client.json["javaVersion"]
@@ -79,7 +79,7 @@ def java_version_from_json(data: dict) -> JavaVersion:
     return JavaVersion(component=data["component"], major_version=data["majorVersion"])
 
 
-def client_manifest_from_json(data: dict) -> ClientManifest:
+def client_manifest_from_json(data: dict) -> "ClientManifest":
     """
     Parses the client.json file into a ClientManifest object.
     :param data: The JSON data from https://piston-meta.mojang.com/v1/packages/<CLIENT_JSON_HASH>/<ID>.json
@@ -103,7 +103,7 @@ def client_manifest_from_json(data: dict) -> ClientManifest:
     )
 
 
-def fetch_client_manifest(url: str) -> ClientManifest:
+def fetch_client_manifest(url: str) -> "ClientManifest":
     """
     Requests and parses the client.json file from Mojang.
     :return: The parsed ClientManifest.

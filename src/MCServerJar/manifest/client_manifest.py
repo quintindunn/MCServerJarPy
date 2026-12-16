@@ -20,13 +20,13 @@ class ClientManifest:
     complianceLevel: int
     downloads: "Downloads"
     id: str
-    javaVersion: JavaVersion
+    javaVersion: "JavaVersion"
     mainClass: str
     minecraftArguments: str | None
     minimumLauncherVersion: int
-    releaseTime: datetime
-    time: datetime
-    type: VersionType
+    releaseTime: "datetime"
+    time: "datetime"
+    type: "VersionType"
 
 
 # For manifest["assetIndex"]
