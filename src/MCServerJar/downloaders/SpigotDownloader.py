@@ -1,8 +1,8 @@
 """
-Interface for downloaders.
+Minecraft spigot jar downloader.
 
 Author: Quintin Dunn
-Date: 12/15/2026
+Date: 12/17/2026
 """
 
 from pathlib import Path
