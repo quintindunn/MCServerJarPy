@@ -32,6 +32,6 @@ class VersionManifest:
 ```
 
 ## Why does this matter?
-The `VersionManifest` is how you'll find the [Client Manifest](./Client-Manifest.md) for whatever Minecraft version you want.
+The `VersionManifest` is how you'll find the [Client Manifest](https://github.com/quintindunn/MCServerJarPy/blob/main/docs/Client-Manifest.md) for whatever Minecraft version you want.
 
-# Next: [Client Manifest](./Client-Manifest.md)
+# Next: [Client Manifest](https://github.com/quintindunn/MCServerJarPy/blob/main/docs/Client-Manifest.md)

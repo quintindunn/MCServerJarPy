@@ -28,4 +28,4 @@ if __name__ == '__main__':
     VanillaDownloader.download_server_jar_to(client=client, output_path="./output/server.jar")
 ```
 
-### Next, see [Version-Manifest](./Version-Manifest.md)
+### Next, see [Version-Manifest](https://github.com/quintindunn/MCServerJarPy/blob/main/docs/Version-Manifest.md)

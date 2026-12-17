@@ -48,4 +48,4 @@ class GenericDownloader(ABC):
 ## Why does this matter?
 All downloaders are guaranteed to implement at least these methods.
 
-# Next: [Vanilla Downloader](./Vanilla-Downloader.md)
+[//]: # (# Next: [Vanilla Downloader]&#40;./Vanilla-Downloader.md&#41;)

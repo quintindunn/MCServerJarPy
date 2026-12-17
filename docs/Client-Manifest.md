@@ -71,7 +71,7 @@ class JavaVersion:
 ```
 
 ## Why does this matter?
-The `ClientManifest` is used as the context passed into different [Downloads](./Downloaders.md) for downloading information regarding a specific version.
+The `ClientManifest` is used as the context passed into different [Downloaders](https://github.com/quintindunn/MCServerJarPy/blob/main/docs/Downloaders.md) for downloading information regarding a specific version.
 
-# Next: [Downloaders](./Downloaders.md)
+# Next: [Downloaders](https://github.com/quintindunn/MCServerJarPy/blob/main/docs/Downloaders.md)
 
