@@ -49,3 +49,7 @@ class GenericDownloader(ABC):
         :param overwrite: True to overwrite existing files
         :return: None
         """
+
+
+class GetBukkitDownloader(GenericDownloader, ABC):
+    ...
