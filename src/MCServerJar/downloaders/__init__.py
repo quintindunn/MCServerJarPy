@@ -5,7 +5,7 @@ Author: Quintin Dunn
 Date: 12/15/2026
 """
 
-from MCServerJar.jars.vanilla import VanillaDownloader
+from MCServerJar.downloaders.vanilla import VanillaDownloader
 
 DOWNLOADERS = {
     "vanilla": VanillaDownloader
