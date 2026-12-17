@@ -11,7 +11,7 @@ from typing import Iterable, Literal
 
 import requests
 
-from MCServerJar.downloaders.exceptions import DownloadDoesntExistError, HashMismatchError
+from MCServerJar.exceptions.exceptions import DownloadDoesntExistError, HashMismatchError
 from MCServerJar.manifest.client_manifest import ClientManifest
 from MCServerJar.downloaders.generic import GenericDownloader
 
