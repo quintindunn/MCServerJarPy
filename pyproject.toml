@@ -11,7 +11,7 @@ authors = [
 description = "MCServerJar is a tool for downloading Minecraft server jars for Vanilla, Spigot, Paper, Fabric, Forge, and NeoForge"
 readme = "README.md"
 requires-python = ">=3.10"
-dependencies = ["requests"]
+dependencies = []
 classifiers = [
     "Programming Language :: Python :: 3",
     "Operating System :: OS Independent",

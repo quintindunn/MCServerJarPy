@@ -9,8 +9,7 @@ import hashlib
 from pathlib import Path
 from typing import Iterable, Literal
 
-import requests
-
+from MCServerJar.common.requester import Requester
 from MCServerJar.exceptions.exceptions import DownloadDoesntExistError, HashMismatchError
 from MCServerJar.manifest.client_manifest import ClientManifest
 from MCServerJar.downloaders.generic import GenericDownloader
@@ -43,11 +42,10 @@ class VanillaDownloader(GenericDownloader):
             raise DownloadDoesntExistError(
                 f"No server jar found for {client.id}, this commonly happens on versions <= 1.2.4"
             )
-        request = requests.get(url=url, stream=True)
-        request.raise_for_status()
-
-        for chunk in request.iter_content(chunk_size=chunk_size):
-            yield chunk
+        with Requester.get(url=url, stream=True) as response:
+            response.raise_for_status()
+            for chunk in response.iter_content(chunk_size=chunk_size):
+                yield chunk
 
     @staticmethod
     def _download_jar_to(
@@ -154,11 +152,11 @@ class VanillaDownloader(GenericDownloader):
             raise DownloadDoesntExistError(
                 f"No server exe found for {client.id}, this commonly happens on versions <= 1.2.4"
             )
-        request = requests.get(url=url, stream=True)
-        request.raise_for_status()
 
-        for chunk in request.iter_content(chunk_size=chunk_size):
-            yield chunk
+        with Requester.get(url=url, stream=True) as response:
+            response.raise_for_status()
+            for chunk in response.iter_content(chunk_size=chunk_size):
+                yield chunk
 
     @staticmethod
     def download_windows_server_exe(
