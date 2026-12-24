@@ -14,8 +14,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Literal, Any
 
-import requests
-
+from MCServerJar.common.requester import Requester
 from MCServerJar.exceptions.exceptions import DownloadDoesntExistError, HashMismatchError
 from MCServerJar.manifest.client_manifest import ClientManifest
 
@@ -45,7 +44,7 @@ def get_bukkit_context():
     Gets and caches the server jars available on GetBukkit.
     :return: A dictionary of GetBukkitJar objects indexed by server type and version.
     """
-    jars_context_request = requests.get(f"{GET_BUKKIT_ROOT}/api/jars")
+    jars_context_request = Requester.get(f"{GET_BUKKIT_ROOT}/api/jars")
     jars_context_request.raise_for_status()
 
     data = jars_context_request.json()
@@ -132,11 +131,10 @@ def get_bukkit_stream(
     if url is None:
         raise DownloadDoesntExistError(f"No server jar found for {client.id}")
 
-    request = requests.get(url=url, stream=True)
-    request.raise_for_status()
-
-    for chunk in request.iter_content(chunk_size=chunk_size):
-        yield chunk
+    with Requester.get(url, stream=True) as response:
+        response.raise_for_status()
+        for chunk in response.iter_content(chunk_size=chunk_size):
+            yield chunk
 
 
 def get_bukkit_download_to(

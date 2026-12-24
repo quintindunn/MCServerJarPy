@@ -7,8 +7,7 @@ Date: 12/16/2026
 
 from datetime import datetime
 
-import requests
-
+from MCServerJar.common.requester import Requester
 from MCServerJar.manifest.client_manifest import (
     ClientManifest,
     AssetIndex,
@@ -108,6 +107,6 @@ def fetch_client_manifest(url: str) -> "ClientManifest":
     Requests and parses the client.json file from Mojang.
     :return: The parsed ClientManifest.
     """
-    request = requests.get(url)
+    request = Requester.get(url)
     request.raise_for_status()
     return client_manifest_from_json(request.json())

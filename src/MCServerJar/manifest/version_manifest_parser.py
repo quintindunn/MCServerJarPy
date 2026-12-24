@@ -7,8 +7,7 @@ Date: 12/15/2026
 
 from datetime import datetime
 
-import requests
-
+from MCServerJar.common.requester import Requester
 from MCServerJar.manifest.version_manifest import (
     VersionManifestEntry,
     VersionManifest,
@@ -67,6 +66,6 @@ def fetch_version_manifest() -> "VersionManifest":
     Requests and parses the version_manifest_v2 file from Mojang.
     :return: The parsed VersionManifest file.
     """
-    request = requests.get(VERSION_MANIFEST_URL)
+    request = Requester.get(VERSION_MANIFEST_URL)
     request.raise_for_status()
     return version_manifest_from_json(request.json())
