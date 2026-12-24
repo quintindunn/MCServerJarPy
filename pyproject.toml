@@ -19,7 +19,7 @@ classifiers = [
     "Topic :: Games/Entertainment",
     "Topic :: Utilities",
 ]
-license = "GPL-3.0-only"
+license = "MITNC-1.0"
 license-files = ["LICENSE"]
 
 [tool.hatch.build.targets.wheel]
